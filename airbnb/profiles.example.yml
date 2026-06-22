@@ -1,0 +1,19 @@
+# Copie ce fichier en `profiles.yml` et renseigne tes identifiants Snowflake.
+# `profiles.yml` est gitignoré pour ne jamais committer ta clé privée.
+airbnb:
+  outputs:
+    dev:
+      type: snowflake
+      account: <ton_account>          # ex: ounpeqa-fx19224
+      user: dbt
+      role: TRANSFORM
+      # Authentification par clé privée :
+      private_key: "-----BEGIN ENCRYPTED PRIVATE KEY-----\n...colle ta clé ici...\n-----END ENCRYPTED PRIVATE KEY-----\n"
+      private_key_passphrase: <ta_passphrase>
+      # (Alternative : authentification par mot de passe)
+      # password: <ton_mot_de_passe>
+      database: AIRBNB
+      schema: DEV
+      threads: 1
+      warehouse: COMPUTE_WH
+  target: dev

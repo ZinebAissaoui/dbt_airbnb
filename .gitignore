@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# dbt
+target/
+dbt_packages/
+logs/
+*.log
+
+# Secrets — NE PAS committer (clé privée Snowflake)
+airbnb/profiles.yml
+profiles.yml
